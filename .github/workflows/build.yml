@@ -1,4 +1,4 @@
-name: Build Grit Bus
+name: Build Grit Plugins
 
 on:
   push:
@@ -33,15 +33,21 @@ jobs:
       - name: Sign (macOS, ad-hoc)
         if: runner.os == 'macOS'
         run: |
-          codesign --force --deep --sign - "build/GritBus_artefacts/Release/VST3/Grit Bus.vst3"
-          codesign --force --deep --sign - "build/GritBus_artefacts/Release/AU/Grit Bus.component"
+          for p in GritBus:"Grit Bus" GritSpace:"Grit Space"; do
+            t="${p%%:*}"; n="${p#*:}"
+            codesign --force --deep --sign - "build/${t}_artefacts/Release/VST3/${n}.vst3"
+            codesign --force --deep --sign - "build/${t}_artefacts/Release/AU/${n}.component"
+          done
 
       - name: Package (macOS)
         if: runner.os == 'macOS'
         run: |
           mkdir -p out
-          ditto -c -k --keepParent "build/GritBus_artefacts/Release/VST3/Grit Bus.vst3" "out/Grit Bus VST3 (Mac).zip"
-          ditto -c -k --keepParent "build/GritBus_artefacts/Release/AU/Grit Bus.component" "out/Grit Bus AU (Mac).zip"
+          for p in GritBus:"Grit Bus" GritSpace:"Grit Space"; do
+            t="${p%%:*}"; n="${p#*:}"
+            ditto -c -k --keepParent "build/${t}_artefacts/Release/VST3/${n}.vst3" "out/${n} VST3 (Mac).zip"
+            ditto -c -k --keepParent "build/${t}_artefacts/Release/AU/${n}.component" "out/${n} AU (Mac).zip"
+          done
 
       - name: Package (Windows)
         if: runner.os == 'Windows'
@@ -49,9 +55,10 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path out | Out-Null
           Compress-Archive -Path "build/GritBus_artefacts/Release/VST3/Grit Bus.vst3" -DestinationPath "out/Grit Bus VST3 (Windows).zip"
+          Compress-Archive -Path "build/GritSpace_artefacts/Release/VST3/Grit Space.vst3" -DestinationPath "out/Grit Space VST3 (Windows).zip"
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: GritBus-${{ matrix.name }}
+          name: GritPlugins-${{ matrix.name }}
           path: out/*.zip

@@ -88,20 +88,52 @@ Tip: on the master keep SPACE around 30–50%. For big throws, put a second Grit
 
 ---
 
+# Grit Riot
+
+A 16-step sequencer that switches ten effects on and off in time with the beat. Put it on a melody, a drum bus or the whole beat.
+
+**Steps:** click = on/off, drag up or down = how hard it hits, drag sideways = paint, right-click = erase.
+**Names:** click = show its knobs, drag up or down = change its place in the chain. Sound passes from top to bottom, so Filter above Wreck sounds different from Filter below it.
+
+| Effect | What it does | Knobs (every effect also has Mix) |
+|---|---|---|
+| Stutter | Repeats a tiny slice | Rate, Fade, Climb (each repeat goes up or down in pitch) |
+| Reverse | Plays what just happened backwards | Size, Swell |
+| Tape Stop | Slows to a halt over joined steps | Time, Curve |
+| Half-Time | Half speed, an octave down, snaps back in time | Speed, Loop |
+| Pitch | Jumps the pitch by whole semitones | Shift, Glide |
+| Crush | Old-sampler grit | Bits, Rate |
+| Wreck | Heavy distortion held near the original loudness | Drive, Fold, Tone |
+| Filter | Left muffles, right thins out | Sweep, Reso, Move (sweeps across joined steps) |
+| Gate | Chops the volume | Chops, Length, Smooth |
+| Echo | Throws only the lit steps into a delay | Time, Repeat, Tone |
+
+- **Chain** plays patterns in a row: A B, A A A B (a fill every fourth bar) or A B C D (64 steps). **Follow** keeps the screen on the pattern you hear. Or leave it on *Loop one* and automate **Pattern** in FL Studio.
+- **Random Steps / Random Knobs** roll every effect that isn't locked. **Chaos** sets how wild. The dice on a row rolls just that effect.
+- **Undo / Redo** cover steps, knobs, order and presets.
+- **Low Safe**: everything below this skips the effects, so the 808 and kick stay solid. Turn it off on a melody or an 808 track.
+- **Waveform**: your beat going in (top) and coming out (bottom), lined up with the steps.
+- **Save** keeps your own presets in `Documents/Grit Riot/Presets`.
+- **Safe** soft-limits the output at 0 dB. The plugin adds no latency.
+
+23 presets: Full beat, Melody, Drums, 808 and bass, Fills and transitions. Fonts: Barlow Condensed and DM Mono (SIL Open Font License, included in `GritRiot/Assets`).
+
+---
+
 ## Get the plugin files (free, no compiler needed)
 1. Make a free GitHub account and a new repository. Upload everything in this folder (or replace the old files if you already set it up) (keep the `.github` folder; it's hidden on Mac, press Cmd+Shift+. to show it).
 2. Open the **Actions** tab. The "Build Grit Bus" job runs on its own (about 5–10 minutes).
 3. Click the finished run and download **GritPlugins-Windows** and/or **GritPlugins-macOS** from the Artifacts section at the bottom. Inside are zips for each plugin.
 
 ## Install
-**Windows:** Copy `Grit Bus.vst3` and `Grit Space.vst3` to `C:\Program Files\Common Files\VST3\`.
+**Windows:** Copy `Grit Bus.vst3`, `Grit Space.vst3` and `Grit Riot.vst3` to `C:\Program Files\Common Files\VST3\`.
 
-**Mac:** Copy `Grit Bus.vst3` and `Grit Space.vst3` to `/Library/Audio/Plug-Ins/VST3/` (in Finder press Cmd+Shift+G and paste that path). Then run this in Terminal so macOS doesn't block them:
+**Mac:** Copy `Grit Bus.vst3`, `Grit Space.vst3` and `Grit Riot.vst3` to `/Library/Audio/Plug-Ins/VST3/` (in Finder press Cmd+Shift+G and paste that path). Then run this in Terminal so macOS doesn't block them:
 ```
 sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3 ~/Library/Audio/Plug-Ins/VST3 2>/dev/null; echo done
 ```
 
-**FL Studio:** Options → Manage plugins → check *Verify plugins* → Find plugins. Both show up under Effects.
+**FL Studio:** Options → Manage plugins → check *Verify plugins* → Find plugins. All three show up under Effects.
 
 ## Build it yourself (optional)
 Requires CMake 3.22+ plus Visual Studio 2022 Community (Windows) or Xcode command-line tools (Mac).
@@ -109,7 +141,7 @@ Requires CMake 3.22+ plus Visual Studio 2022 Community (Windows) or Xcode comman
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
-JUCE is downloaded automatically. The plugins end up in `build/GritBus_artefacts/Release/` and `build/GritSpace_artefacts/Release/`.
+JUCE is downloaded automatically. The plugins end up in `build/GritBus_artefacts/Release/`, `build/GritSpace_artefacts/Release/` and `build/GritRiot_artefacts/Release/`.
 
 ## Tips for the sound
 - Flip **Listen: Phone** while adjusting **808 Drive**. Stop when you can hear the 808's pitch clearly on "Phone".

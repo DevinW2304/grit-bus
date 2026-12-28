@@ -1,5 +1,5 @@
 #pragma once
-// Shared look for the Grit plugins (Grit Bus, Grit Space).
+// Shared look for the Grit plugins (Grit Bus, Grit Space, Grit Riot).
 #include <juce_gui_basics/juce_gui_basics.h>
 
 class GritLookAndFeel : public juce::LookAndFeel_V4

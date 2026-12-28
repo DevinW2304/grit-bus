@@ -12,7 +12,7 @@ jobs:
         include:
           - os: windows-latest
             name: Windows
-          - os: macos-latest
+          - os: macos-15-intel # Apple-chip runners are in short supply; this one still builds for both Apple chips and Intel
             name: macOS
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
